@@ -1,0 +1,36 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Django stuff:
+*.log
+*.pot
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+db.sqlite3
+
+# Media / uploads
+media/
+*.jpg
+*.png
+*.jpeg
+
+# Static files
+staticfiles/
+static_root/
+staticfiles_dirs/
+
+# PyCharm settings
+.idea/
+
+# Environments
+env/
+venv/
+.env
+.venv/

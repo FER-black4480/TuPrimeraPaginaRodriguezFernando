@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Buscar productos</h2>
+
+<form method="get">
+    {{ form.as_p }}
+    <button type="submit">Buscar</button>
+</form>
+
+{% if resultados %}
+    <hr>
+    <h3>Resultados:</h3>
+    <ul>
+        {% for producto in resultados %}
+            <li>
+                <strong>{{ producto.nombre }}</strong> – {{ producto.tipo }}<br>
+                Ingredientes: {{ producto.ingredientes }}<br>
+                Precio: ${{ producto.precio }}
+            </li>
+        {% endfor %}
+    </ul>
+{% elif form.is_bound %}
+    <p>No se encontraron productos.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+
+    <h2>Lista de Recetas</h2>
+
+<form method="GET">
+    <input type="text" name="q" placeholder="Buscar por nombre o ingrediente...">
+    <button type="submit">Buscar</button>
+</form>
+
+    <ul>
+        {% for receta in recetas %}
+            <li>
+                <h3>{{ receta.nombre }}</h3>
+                <p><strong>Descripción:</strong> {{ receta.descripcion }}</p>
+                <p><strong>Ingredientes:</strong> {{ receta.ingredientes }}</p>
+                <p><strong>Pasos:</strong> {{ receta.pasos }}</p>
+            </li>
+        {% empty %}
+            <li>No hay recetas ingresadas.</li>
+        {% endfor %}
+    </ul>
+{% endblock %}
+
+
