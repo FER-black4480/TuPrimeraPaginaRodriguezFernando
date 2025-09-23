@@ -31,11 +31,16 @@ def ver_recetas(request):
     query = request.GET.get("q")
     if query:
         recetas = Receta.objects.filter(
-            Q(nombre__icontains=query) | Q(ingredientes__icontains=query)
+            Q(nombre__icontains=query) |
+            Q(descripcion__icontains=query) |
+            Q(pasos__icontains=query) |
+            Q(producto_principal__nombre__icontains=query)
         )
     else:
         recetas = Receta.objects.all()
+
     return render(request, "ver_recetas.html", {"recetas": recetas})
+
 def buscar_producto(request):
     form = BusquedaProductoForm(request.GET or None)
     resultados = []
